@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0c3d78">
+    <title>Workspace | SecureGate</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <div class="shell">
+        <aside class="visual">
+            <div class="brand">
+                <span class="brand-mark">⌑</span>
+                SecureGate
+            </div>
+
+            <div class="visual-copy">
+                <div class="eyebrow">AUTHENTICATED SESSION</div>
+                <h1>Your account is protected.</h1>
+                <p>
+                    Your private workspace is available while
+                    your server-verified session remains valid.
+                </p>
+            </div>
+
+            <div class="visual-foot">
+                SecureGate · Authentication test environment
+            </div>
+        </aside>
+
+        <main class="main">
+            <section class="card dashboard-card">
+                <div class="dashboard-top">
+                    <div class="avatar">✓</div>
+                    <div class="eyebrow form-eyebrow">LOGIN SUCCESSFUL</div>
+                    <h2>You're signed in.</h2>
+                    <p class="sub">
+                        Welcome to your SecureGate test workspace.
+                    </p>
+                </div>
+
+                <div class="status">
+                    <span class="status-dot"></span>
+                    Session verified by server
+                </div>
+
+                <div class="account-details">
+                    <p class="detail-label">SIGNED IN AS</p>
+                    <strong id="dashboardName">Loading...</strong>
+                    <p id="dashboardEmail" class="detail-email"></p>
+                </div>
+
+                <div class="dashboard-actions">
+                    <button class="btn" id="logout" type="button">
+                        Sign out
+                    </button>
+
+                    <button
+                        class="btn secondary"
+                        id="protectedButton"
+                        type="button"
+                    >
+                        Test protected route
+                    </button>
+                </div>
+
+                <div id="message" class="message" role="alert"></div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

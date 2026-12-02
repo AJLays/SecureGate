@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | SecureGate</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+
+    <div class="shell">
+
+        <!-- Left side -->
+        <aside class="visual">
+
+            <div class="brand">
+                <span class="brand-mark">⌑</span>
+                SecureGate
+            </div>
+
+            <div class="visual-copy">
+                <div class="eyebrow">CREATE YOUR ACCOUNT</div>
+
+                <h1>Join SecureGate.</h1>
+
+                <p>
+                    Create an account to access your own
+                    secure space.
+                </p>
+            </div>
+
+            <div class="visual-foot">
+                SecureGate · Simple Account Security
+            </div>
+
+        </aside>
+
+        <!-- Right side -->
+        <main class="main">
+
+            <section class="card">
+
+                <div class="brand mobile-brand">
+                    <span class="brand-mark">⌑</span>
+                    SecureGate
+                </div>
+
+                <div class="form-heading">
+
+                    <div class="eyebrow form-eyebrow">
+                        REGISTER
+                    </div>
+
+                    <h2>Create an account</h2>
+
+                    <p class="sub">
+                        Fill in the details below.
+                    </p>
+
+                </div>
+
+                <!-- Error or success message -->
+                <div id="message" class="message" role="alert"></div>
+
+                <!-- Registration form -->
+                <form id="registerForm">
+
+                    <div class="field">
+                        <label for="username">USERNAME</label>
+
+                        <input
+                            id="username"
+                            name="username"
+                            type="text"
+                            placeholder="Enter username"
+                            minlength="3"
+                            maxlength="40"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="email">EMAIL</label>
+
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            placeholder="Enter email address"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="password">PASSWORD</label>
+
+                        <input
+                            id="password"
+                            name="password"
+                            type="password"
+                            placeholder="Enter password"
+                            minlength="10"
+                            maxlength="128"
+                            autocomplete="new-password"
+                            required
+                        >
+                    </div>
+
+                    <button class="btn" type="submit">
+                        Create account
+                    </button>
+
+                </form>
+
+                <p class="switch">
+                    Already have an account?
+                    <a href="/login.html">Log in</a>
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

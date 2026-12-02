@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0c3d78">
+    <title>Sign In | SecureGate</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <div class="shell">
+        <aside class="visual">
+            <div class="brand">
+                <span class="brand-mark">⌑</span>
+                SecureGate
+            </div>
+
+            <div class="visual-copy">
+                <div class="eyebrow">SIMPLE. PRIVATE. PROTECTED.</div>
+                <h1>Security starts with a better sign-in.</h1>
+                <p>
+                    A focused authentication environment built to
+                    demonstrate secure account access, session handling,
+                    and practical web security fundamentals.
+                </p>
+            </div>
+
+            <div class="visual-foot">
+                SecureGate · Authentication test environment
+            </div>
+        </aside>
+
+        <main class="main">
+            <section class="card">
+                <div class="brand mobile-brand">
+                    <span class="brand-mark">⌑</span>
+                    SecureGate
+                </div>
+
+                <div class="form-heading">
+                    <div class="eyebrow form-eyebrow">WELCOME BACK</div>
+                    <h2>Sign in to SecureGate</h2>
+                    <p class="sub">
+                        Enter your credentials to access your secure workspace.
+                    </p>
+                </div>
+
+                <div id="message" class="message" role="alert"></div>
+
+                <form id="loginForm">
+                    <div class="field">
+                        <label for="username">USERNAME OR EMAIL</label>
+                        <input
+                            id="username"
+                            name="username"
+                            type="text"
+                            autocomplete="username"
+                            placeholder="Enter your username or email"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="password">PASSWORD</label>
+                        <div class="password-wrap">
+                            <input
+                                id="password"
+                                name="password"
+                                type="password"
+                                autocomplete="current-password"
+                                placeholder="Enter your password"
+                                required
+                            >
+                            <button
+                                class="toggle"
+                                type="button"
+                                data-toggle="password"
+                            >Show</button>
+                        </div>
+                    </div>
+
+                    <button class="btn" type="submit">Sign in</button>
+                </form>
+
+                <p class="switch">
+                    New to SecureGate?
+                    <a href="/register.html">Create an account</a>
+                </p>
+
+                <div class="security">
+                    <span>♧</span>
+                    Protected session · Account login
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
