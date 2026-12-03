@@ -1,6 +1,7 @@
+
 'use strict';
 
-// Display a message on the page
+// Show messages 
 const showMessage = (text, type = 'error') => {
     const message = document.querySelector('#message');
 
@@ -10,7 +11,7 @@ const showMessage = (text, type = 'error') => {
     }
 };
 
-// REGISTER
+// REGISTER (Register is good)
 const registerForm = document.querySelector('#registerForm');
 
 if (registerForm) {
@@ -24,7 +25,9 @@ if (registerForm) {
         try {
             const response = await fetch('/api/auth/register', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    'Content-Type': 'application/json'
+                },
                 body: JSON.stringify({ username, email, password })
             });
 
@@ -34,16 +37,16 @@ if (registerForm) {
                 throw new Error(data.message);
             }
 
-            alert(data.message);
+            alert('Account created successfully!');
             window.location.href = '/login.html';
 
         } catch (error) {
-            showMessage(error.message || 'Registration failed.');
+            showMessage(error.message);
         }
     });
 }
 
-// LOGIN
+// LOGIN (Can't login)
 const loginForm = document.querySelector('#loginForm');
 
 if (loginForm) {
@@ -56,7 +59,9 @@ if (loginForm) {
         try {
             const response = await fetch('/api/auth/login', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    'Content-Type': 'application/json'
+                },
                 body: JSON.stringify({ username, password })
             });
 
@@ -69,12 +74,12 @@ if (loginForm) {
             window.location.href = '/dashboard';
 
         } catch (error) {
-            showMessage(error.message || 'Login failed.');
+            showMessage(error.message);
         }
     });
 }
 
-// LOAD DASHBOARD ACCOUNT DETAILS
+// DASHBOARD
 if (document.querySelector('#dashboardName')) {
     fetch('/api/auth/me')
         .then(response => {
@@ -84,33 +89,19 @@ if (document.querySelector('#dashboardName')) {
 
             return response.json();
         })
-        .then(user => {
-            document.querySelector('#dashboardName').textContent = user.username;
-            document.querySelector('#dashboardEmail').textContent = user.email;
+        .then(data => {
+            document.querySelector('#dashboardName').textContent =
+                data.username;
+
+            const email = document.querySelector('#dashboardEmail');
+
+            if (email) {
+                email.textContent = data.email || '';
+            }
         })
         .catch(() => {
             window.location.href = '/login.html';
         });
-}
-
-// TEST PROTECTED ROUTE
-const protectedButton = document.querySelector('#protectedButton');
-
-if (protectedButton) {
-    protectedButton.addEventListener('click', async () => {
-        try {
-            const response = await fetch('/api/protected/check');
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message);
-            }
-
-            showMessage(data.message, 'success');
-        } catch (error) {
-            showMessage(error.message || 'Protected route test failed.');
-        }
-    });
 }
 
 // LOGOUT
@@ -118,11 +109,11 @@ const logoutButton = document.querySelector('#logout');
 
 if (logoutButton) {
     logoutButton.addEventListener('click', async () => {
-        try {
-            await fetch('/api/auth/logout', { method: 'POST' });
-        } finally {
-            window.location.href = '/login.html';
-        }
+        await fetch('/api/auth/logout', {
+            method: 'POST'
+        });
+
+        window.location.href = '/login.html';
     });
 }
 
@@ -130,8 +121,6 @@ if (logoutButton) {
 document.querySelectorAll('[data-toggle]').forEach(button => {
     button.addEventListener('click', () => {
         const input = document.getElementById(button.dataset.toggle);
-
-        if (!input) return;
 
         if (input.type === 'password') {
             input.type = 'text';
