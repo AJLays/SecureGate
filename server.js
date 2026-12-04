@@ -1,3 +1,4 @@
+
 'use strict';
 
 const express = require('express');
@@ -23,8 +24,12 @@ const db = mysql.createPool({
 
 app.use(express.json());
 
-// Simple in-memory sessions for this project demo
+// Sessions and login attempt settings
 const sessions = new Map();
+const loginAttempts = new Map();
+
+const MAX_ATTEMPTS = 3;
+const LOCK_TIME = 5 * 60 * 1000; // 5 minutes
 
 // Read the session cookie
 app.use((req, res, next) => {
@@ -53,7 +58,7 @@ const hashPassword = (password) => {
     return `${salt}:${hash}`;
 };
 
-// Compare a login password with the saved hash
+// Compare login password with saved hash
 const checkPassword = (password, savedPassword) => {
     if (!savedPassword || !savedPassword.includes(':')) {
         return false;
@@ -156,16 +161,71 @@ app.post('/api/auth/login', async (req, res) => {
     }
 
     try {
+        const identifier = username.trim();
+        const normalizedIdentifier = identifier.toLowerCase();
+
         const [users] = await db.query(
             'SELECT id, username, email, password_hash FROM users WHERE username = ? OR email = ?',
-            [username.trim(), username.trim().toLowerCase()]
+            [identifier, normalizedIdentifier]
         );
 
-        if (users.length === 0 || !checkPassword(password, users[0].password_hash)) {
+        // Use the account ID so username and email share the same limit
+        const attemptKey = users.length > 0
+            ? `user:${users[0].id}`
+            : `unknown:${normalizedIdentifier}`;
+
+        let attempt = loginAttempts.get(attemptKey);
+
+        // Check whether the account is locked
+        if (attempt && attempt.lockUntil) {
+            if (Date.now() < attempt.lockUntil) {
+                const minutes = Math.ceil(
+                    (attempt.lockUntil - Date.now()) / 60000
+                );
+
+                return res.status(403).json({
+                    message: `Account locked. Try again in ${minutes} minute(s).`
+                });
+            }
+
+            // Lock period has expired
+            loginAttempts.delete(attemptKey);
+            attempt = null;
+        }
+
+        // Check username/email and password
+        if (
+            users.length === 0 ||
+            !checkPassword(password, users[0].password_hash)
+        ) {
+            if (!attempt) {
+                attempt = {
+                    count: 0,
+                    lockUntil: null
+                };
+            }
+
+            attempt.count++;
+
+            // Lock after 3 failed attempts
+            if (attempt.count >= MAX_ATTEMPTS) {
+                attempt.lockUntil = Date.now() + LOCK_TIME;
+                loginAttempts.set(attemptKey, attempt);
+
+                return res.status(403).json({
+                    message: 'Too many failed attempts. Account locked for 5 minutes.'
+                });
+            }
+
+            loginAttempts.set(attemptKey, attempt);
+
             return res.status(401).json({
-                message: 'Invalid username/email or password.'
+                message: `Invalid username/email or password. ${MAX_ATTEMPTS - attempt.count} attempt(s) remaining.`
             });
         }
+
+        // Reset failed attempts after successful login
+        loginAttempts.delete(attemptKey);
 
         const user = {
             id: users[0].id,
